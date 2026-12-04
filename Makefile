@@ -16,6 +16,9 @@ dev: $(INSTALL_INDICATOR)
 prod: $(INSTALL_INDICATOR)
 	@bundle exec gulp prod
 
+deploy: prod
+	@npx --yes wrangler@4.128.0 pages deploy _site/deploy --project-name shanteacontrols --branch master
+
 boards:
 	@node scripts/sync-boards.js --strict
 
@@ -41,4 +44,4 @@ post:
 		'' > "$$filename"; \
 	echo "Created $$filename"
 
-.PHONY: install dev prod boards post
+.PHONY: install dev prod deploy boards post

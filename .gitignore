@@ -7,3 +7,4 @@ css/style.css
 gems/*
 .nvm/*
 .installed
+/.env.local

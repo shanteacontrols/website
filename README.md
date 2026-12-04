@@ -21,6 +21,11 @@ $ make prod
 ```
 
 Production files will be located in `_site/deploy`.
+
+## Cloudflare Pages
+
+Run `make deploy` in the dev container to build and upload the site to the `shanteacontrols` Pages project. Use `master` as the Pages production branch. Wrangler reads `.env.local` from the repository root. This file is ignored by Git. Set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` there once, using a token with **Account → Cloudflare Pages → Edit** for your account.
+
 ## Supported-board gallery
 
 The gallery is generated from the [OpenDeck wiki board index](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-boards).
