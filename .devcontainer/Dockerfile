@@ -1,1 +1,1 @@
-FROM ghcr.io/paradajz/wenv:4ad223a0ff3387f11f15e893ca3aa072a37dc829
+FROM ghcr.io/somemisopaste/wenv:dd7a0154655c876f6c560d17dec2e3cdd0a13e96
