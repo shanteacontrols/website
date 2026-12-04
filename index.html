@@ -13,18 +13,19 @@ layout: platform
   <div class="signal-panel">
 <svg class="signal-diagram" viewBox="0 0 480 360" role="img" aria-labelledby="signal-title signal-description">
   <title id="signal-title">From physical inputs to MIDI, OSC, and physical outputs</title>
-  <desc id="signal-description">Buttons, encoders, potentiometers, force-sensitive resistors, sensors and touchscreens connect to OpenDeck. Depending on the board, it communicates over USB MIDI, DIN MIDI, BLE MIDI or Ethernet OSC, and controls LEDs and relays through suitable output hardware.</desc>
+  <desc id="signal-description">Buttons, encoders, potentiometers, force-sensitive resistors, sensors and touchscreens connect to OpenDeck. Depending on the board, it communicates over USB MIDI, DIN MIDI, BLE MIDI or Ethernet OSC, and controls LEDs, LED strips and relays through suitable output hardware.</desc>
   <g class="signal-wires">
     <path d="M126 44C175 44 154 180 192 180"/>
     <path d="M126 114C175 114 154 180 192 180"/>
     <path d="M126 184C175 184 154 180 192 180"/>
     <path d="M126 254C175 254 154 180 192 180"/>
     <path d="M126 324C175 324 154 180 192 180"/>
-    <path d="M292 180C330 180 310 44 354 44"/>
-    <path d="M292 180C330 180 310 100 354 100"/>
-    <path d="M292 180C330 180 310 156 354 156"/>
-    <path d="M292 180C330 180 310 212 354 212"/>
-    <path d="M292 180C330 180 310 268 354 268"/>
+    <path d="M292 180C330 180 310 36 354 36"/>
+    <path d="M292 180C330 180 310 84 354 84"/>
+    <path d="M292 180C330 180 310 132 354 132"/>
+    <path d="M292 180C330 180 310 180 354 180"/>
+    <path d="M292 180C330 180 310 228 354 228"/>
+    <path d="M292 180C330 180 310 276 354 276"/>
     <path d="M292 180C330 180 310 324 354 324"/>
   </g>
   <g class="signal-nodes">
@@ -33,11 +34,12 @@ layout: platform
     <rect x="14" y="164" width="112" height="40" rx="5"/>
     <rect x="14" y="234" width="112" height="40" rx="5"/>
     <rect x="14" y="304" width="112" height="40" rx="5"/>
-    <rect x="354" y="24" width="112" height="40" rx="5"/>
-    <rect x="354" y="80" width="112" height="40" rx="5"/>
-    <rect x="354" y="136" width="112" height="40" rx="5"/>
-    <rect x="354" y="192" width="112" height="40" rx="5"/>
-    <rect x="354" y="248" width="112" height="40" rx="5"/>
+    <rect x="354" y="16" width="112" height="40" rx="5"/>
+    <rect x="354" y="64" width="112" height="40" rx="5"/>
+    <rect x="354" y="112" width="112" height="40" rx="5"/>
+    <rect x="354" y="160" width="112" height="40" rx="5"/>
+    <rect x="354" y="208" width="112" height="40" rx="5"/>
+    <rect x="354" y="256" width="112" height="40" rx="5"/>
     <rect x="354" y="304" width="112" height="40" rx="5"/>
   </g>
   <rect class="signal-core" x="192" y="140" width="100" height="80" rx="9"/>
@@ -47,11 +49,12 @@ layout: platform
     <text x="70" y="184">Pots · FSRs</text>
     <text x="70" y="254">ToF · IMU</text>
     <text x="70" y="324">Touchscreens</text>
-    <text x="410" y="44">USB MIDI</text>
-    <text x="410" y="100">DIN MIDI</text>
-    <text x="410" y="156">BLE MIDI</text>
-    <text x="410" y="212" class="signal-label-long">OSC · Ethernet</text>
-    <text x="410" y="268">LEDs</text>
+    <text x="410" y="36">USB MIDI</text>
+    <text x="410" y="84">DIN MIDI</text>
+    <text x="410" y="132">BLE MIDI</text>
+    <text x="410" y="180" class="signal-label-long">OSC · Ethernet</text>
+    <text x="410" y="228">LEDs</text>
+    <text x="410" y="276">LED strips</text>
     <text x="410" y="324">Relays</text>
   </g>
   <text class="core-title" x="242" y="177" text-anchor="middle">OpenDeck</text>
