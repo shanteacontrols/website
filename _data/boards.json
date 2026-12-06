@@ -101,14 +101,14 @@
     "name": "Nucleo H563ZI",
     "image": "https://raw.githubusercontent.com/wiki/shanteacontrols/OpenDeck/img/boards/nucleo_h563zi.webp",
     "url": "https://github.com/shanteacontrols/OpenDeck/wiki/Nucleo-H563ZI",
-    "midi": "DIN",
+    "midi": "USB, DIN",
     "osc": "Ethernet"
   },
   {
     "name": "Nucleo H753ZI",
     "image": "https://raw.githubusercontent.com/wiki/shanteacontrols/OpenDeck/img/boards/nucleo_h753zi.webp",
     "url": "https://github.com/shanteacontrols/OpenDeck/wiki/Nucleo-H753ZI",
-    "midi": "DIN",
+    "midi": "USB, DIN",
     "osc": "Ethernet"
   },
   {
