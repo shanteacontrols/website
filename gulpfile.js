@@ -18,7 +18,7 @@ task('clean', function() {
 task('sassLanding', function() {
   return gulp.src('_scss/landing/platform.scss')
       .pipe(sass({
-        outputStyle: 'expanded'
+        outputStyle: 'compressed'
       }))
       .on('error', sass.logError)
       .pipe(prefix(['last 15 versions', '> 1%', 'ie 8', 'ie 7'], { cascade: true }))
@@ -27,14 +27,18 @@ task('sassLanding', function() {
       .pipe(browserSync.stream());
 });
 
-task('sync-boards', function() {
-  return require('child_process').spawn(process.execPath, ['scripts/sync-boards.js'], {stdio: 'inherit'});
+task('import-sources', async function() {
+  await require('./scripts/import-sources').main(true);
 });
 
-task('build', function() {
-  return require('child_process').spawn('jekyll', ['build'], {stdio: 'inherit'})
-    .on('close', browserSync.reload);
+task('jekyll', function() {
+  return require('child_process').spawn('jekyll', ['build'], {stdio: 'inherit'});
 });
+
+task('build', gulp.series('jekyll', async function upstreamImages() {
+  await require('./scripts/build-images')(outDirBase);
+  browserSync.reload();
+}));
 
 task('workarounds-cleanup', function(){
   const sitemapPath = outDirBase + 'sitemap.xml';
@@ -67,7 +71,8 @@ task('minify', function() {
       minifyJS: {
         sourceMap: false
       },
-      minifyCSS: true,
+      // Sass compresses the stylesheet and preserves container queries.
+      minifyCSS: false,
       getKeptComment: function (content, filePath) {
           var m = content.match(/\/\*![\s\S]*?\*\//img);
           return m && m.join('\n') + '\n' || '';
@@ -88,6 +93,6 @@ task('serve', function() {
     .on('change', gulp.parallel('build'));
 });
 
-task('build-all', gulp.series('sync-boards', 'clean', 'build', 'sassLanding', 'workarounds-cleanup'));
+task('build-all', gulp.series('import-sources', 'clean', 'build', 'sassLanding', 'workarounds-cleanup'));
 task('default', gulp.series('build-all', 'serve'));
 task('prod', gulp.series('build-all', 'minify'));

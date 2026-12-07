@@ -26,30 +26,21 @@ Production files will be located in `_site/deploy`.
 
 Run `make deploy` in the dev container to build and upload the site to the `shanteacontrols` Pages project. Use `master` as the Pages production branch. Wrangler reads `.env.local` from the repository root. This file is ignored by Git. Set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` there once, using a token with **Account → Cloudflare Pages → Edit** for your account.
 
-## Supported-board gallery
+## Official sources
 
-The gallery is generated from the [OpenDeck wiki board index](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-boards).
-Every full `make` or `make prod` build refreshes `_data/boards.json` from GitHub.
-Images load directly from the wiki on `raw.githubusercontent.com`; they are not copied into this repository.
-The sync script requires Node.js 18 or newer.
+The site tracks the [OpenDeck wiki](https://github.com/shanteacontrols/OpenDeck/wiki) in `OpenDeck.wiki/` and the [configurator](https://github.com/shanteacontrols/OpenDeckUI) in `OpenDeckUI/` as Git submodules.
 
-To add a board, publish its wiki page with a board photo as the first Markdown image,
-include `* MIDI:` and `* OSC:` in its overview, and link it from `Supported-boards`.
-The next website build picks it up automatically, including its image, name, connections, and guide link.
-Keep the generated JSON snapshot in version control so builds can use it if GitHub is temporarily unavailable.
-A failed refresh prints a warning and leaves the previous snapshot intact; without a snapshot, the build fails.
+`make`, `make prod`, and `make deploy` initialize the submodules on a new clone and fetch their configured upstream branches before building. Run `make sources` (or `make boards`) for the refresh alone. A fetch or import failure stops the build before deployment.
 
-To refresh explicitly and fail on any download error:
+The importer reads the wiki board index, board overviews and wiring tables to build the catalog and finder capacities, and reads the sensor list from the supported-components guide. The configurator supplies the demo field labels, bounds and choices, block icons, and shared theme colors. Demo interactions and presets are maintained in this website.
 
-```shell
-make boards
-```
+The importer also compiles OpenDeckUI’s `FormSelect.vue` and its dark-theme field rules for the explorer. The build generates the dropdown bundle in `js/generated/` and reads the configurator’s font family, size, and font stylesheet from the same revision.
 
-To check wiki parsing:
+The build copies board photos from the wiki directly into `_site/images/boards/` for the gallery and finder. The touchscreen demo uses five Bergamot layouts from a pinned OpenDeck firmware revision. The first build downloads and converts the original bitmaps, then caches the PNGs in `.jekyll-cache/`. Both sets of images ship with the site.
 
-```shell
-node --test scripts/sync-boards.test.js
-```
+The importer prints both source revisions. Following an upstream change, commit the updated submodule pointers together with changed generated files to record that snapshot. To regenerate from the checked-out revisions without fetching, run `node scripts/import-sources.js` after installing dependencies and initializing both submodules. Uncommitted edits inside the submodules are excluded from imports.
+
+Run the importer tests with `node --test scripts/*.test.js`.
 
 ## Design and assets
 

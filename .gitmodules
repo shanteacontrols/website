@@ -1,0 +1,8 @@
+[submodule "OpenDeckUI"]
+	path = OpenDeckUI
+	url = https://github.com/shanteacontrols/OpenDeckUI.git
+	branch = master
+[submodule "OpenDeck.wiki"]
+	path = OpenDeck.wiki
+	url = https://github.com/shanteacontrols/OpenDeck.wiki.git
+	branch = master

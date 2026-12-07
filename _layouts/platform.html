@@ -24,14 +24,16 @@
   <link rel="icon" type="image/png" sizes="512x512" href="{{ '/images/favicon.png' | relative_url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="{{ site.data.configurator_font.stylesheet | escape }}" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/css/landing/platform.css' | relative_url }}">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="shell nav-row">
-      <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ "/images/logo_notext.svg" | relative_url }}" alt="Shantea Controls home" width="69" height="52"></a>
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <img src="{{ '/images/logo_notext.svg' | relative_url }}" alt="Shantea Controls home" width="69" height="52">
+      </a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" type="button">Menu <span aria-hidden="true">+</span></button>
       {% assign section_root = '' %}
       {% unless page.url == '/' %}{% assign section_root = '/' | relative_url %}{% endunless %}
@@ -40,8 +42,8 @@
         <a href="{{ '/blog/blog.html' | relative_url }}"{% if page.layout == 'blog' or page.layout == 'post' %} aria-current="page"{% endif %}><span class="nav-label">Blog</span></a>
         <a target="_blank" rel="noopener noreferrer" href="https://github.com/shanteacontrols/OpenDeck/wiki"><span class="nav-label">Docs</span></a>
         <a target="_blank" rel="noopener noreferrer" href="https://github.com/shanteacontrols/OpenDeck"><span class="nav-label">GitHub</span></a>
-        <a target="_blank" rel="noopener noreferrer" href="https://config.shanteacontrols.com"><span class="nav-label">Configurator</span></a>
       </nav>
+      <a class="nav-action" target="_blank" rel="noopener noreferrer" href="https://config.shanteacontrols.com">Configurator <span aria-hidden="true">↗</span></a>
     </div>
   </header>
   <main id="main">{{ content }}</main>

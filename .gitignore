@@ -8,3 +8,4 @@ gems/*
 .nvm/*
 .installed
 /.env.local
+/js/generated/form-select.js

@@ -1,0 +1,488 @@
+{
+  "Adafruit-Grand-Central-M4": {
+    "ports": [
+      "USB",
+      "DIN"
+    ],
+    "digital": 20,
+    "analog": 16,
+    "encoders": 10,
+    "outputs": 19,
+    "pwm": true,
+    "pixels": 128,
+    "touch": true,
+    "shared": false,
+    "dinCircuit": true,
+    "i2c": true
+  },
+  "Adafruit-Metro-ESP32-S3": {
+    "ports": [
+      "USB",
+      "DIN"
+    ],
+    "digital": 12,
+    "analog": 0,
+    "encoders": 6,
+    "outputs": 4,
+    "pwm": true,
+    "pixels": 128,
+    "touch": true,
+    "shared": true,
+    "dinCircuit": true,
+    "i2c": true
+  },
+  "Adafruit-Metro-ESP32-S3-W5500": {
+    "ports": [
+      "USB",
+      "OSC"
+    ],
+    "digital": 9,
+    "analog": 0,
+    "encoders": 4,
+    "outputs": 3,
+    "pwm": true,
+    "pixels": 128,
+    "touch": false,
+    "shared": false,
+    "dinCircuit": false,
+    "i2c": true
+  },
+  "Adafruit-Metro-ESP32-S3-W6100": {
+    "ports": [
+      "USB",
+      "OSC"
+    ],
+    "digital": 9,
+    "analog": 0,
+    "encoders": 4,
+    "outputs": 3,
+    "pwm": true,
+    "pixels": 128,
+    "touch": false,
+    "shared": false,
+    "dinCircuit": false,
+    "i2c": true
+  },
+  "Adafruit-Metro-RP2040": {
+    "ports": [
+      "USB",
+      "DIN"
+    ],
+    "digital": 9,
+    "analog": 3,
+    "encoders": 4,
+    "outputs": 4,
+    "pwm": true,
+    "pixels": 128,
+    "touch": true,
+    "shared": true,
+    "dinCircuit": true,
+    "i2c": true
+  },
+  "Adafruit-Metro-RP2040-W5500": {
+    "ports": [
+      "USB",
+      "OSC"
+    ],
+    "digital": 6,
+    "analog": 3,
+    "encoders": 3,
+    "outputs": 3,
+    "pwm": true,
+    "pixels": 128,
+    "touch": false,
+    "shared": false,
+    "dinCircuit": false,
+    "i2c": true
+  },
+  "Adafruit-Metro-RP2040-W6100": {
+    "ports": [
+      "USB",
+      "OSC"
+    ],
+    "digital": 6,
+    "analog": 3,
+    "encoders": 3,
+    "outputs": 3,
+    "pwm": true,
+    "pixels": 128,
+    "touch": false,
+    "shared": false,
+    "dinCircuit": false,
+    "i2c": true
+  },
+  "Arduino-Nano-33-BLE": {
+    "ports": [
+      "USB",
+      "BLE",
+      "DIN"
+    ],
+    "digital": 8,
+    "analog": 6,
+    "encoders": 4,
+    "outputs": 2,
+    "pwm": true,
+    "pixels": 128,
+    "touch": true,
+    "shared": true,
+    "dinCircuit": true,
+    "i2c": true
+  },
+  "STM32F411-Black-Pill": {
+    "ports": [
+      "USB",
+      "DIN"
+    ],
+    "digital": 8,
+    "analog": 4,
+    "encoders": 4,
+    "outputs": 8,
+    "pwm": true,
+    "pixels": 0,
+    "touch": true,
+    "shared": true,
+    "dinCircuit": true,
+    "i2c": true
+  },
+  "LILYGO-T-ETH-Elite": {
+    "ports": [
+      "USB",
+      "OSC"
+    ],
+    "digital": 5,
+    "analog": 0,
+    "encoders": 2,
+    "outputs": 2,
+    "pwm": true,
+    "pixels": 128,
+    "touch": false,
+    "shared": false,
+    "dinCircuit": false,
+    "i2c": true
+  },
+  "nRF52840-DK": {
+    "ports": [
+      "USB",
+      "DIN",
+      "BLE"
+    ],
+    "digital": 8,
+    "analog": 6,
+    "encoders": 4,
+    "outputs": 9,
+    "pwm": true,
+    "pixels": 128,
+    "touch": true,
+    "shared": true,
+    "dinCircuit": true,
+    "i2c": true
+  },
+  "nRF5340-DK": {
+    "ports": [
+      "USB",
+      "DIN",
+      "BLE"
+    ],
+    "digital": 12,
+    "analog": 6,
+    "encoders": 6,
+    "outputs": 3,
+    "pwm": true,
+    "pixels": 128,
+    "touch": true,
+    "shared": true,
+    "dinCircuit": true,
+    "i2c": true
+  },
+  "Olimex-ESP32-POE": {
+    "ports": [
+      "OSC"
+    ],
+    "digital": 3,
+    "analog": 0,
+    "encoders": 1,
+    "outputs": 1,
+    "pwm": true,
+    "pixels": 128,
+    "touch": false,
+    "shared": false,
+    "dinCircuit": false,
+    "i2c": true
+  },
+  "Teensy-4.0": {
+    "ports": [
+      "USB",
+      "DIN"
+    ],
+    "digital": 11,
+    "analog": 10,
+    "encoders": 5,
+    "outputs": 10,
+    "pwm": false,
+    "pixels": 128,
+    "touch": true,
+    "shared": true,
+    "dinCircuit": true,
+    "i2c": true
+  },
+  "Teensy-4.1": {
+    "ports": [
+      "USB",
+      "DIN"
+    ],
+    "digital": 9,
+    "analog": 16,
+    "encoders": 4,
+    "outputs": 9,
+    "pwm": false,
+    "pixels": 128,
+    "touch": true,
+    "shared": true,
+    "dinCircuit": true,
+    "i2c": true
+  },
+  "Raspberry-Pi-Pico": {
+    "ports": [
+      "USB",
+      "DIN"
+    ],
+    "digital": 10,
+    "analog": 3,
+    "encoders": 5,
+    "outputs": 6,
+    "pwm": true,
+    "pixels": 128,
+    "touch": true,
+    "shared": false,
+    "dinCircuit": true,
+    "i2c": true
+  },
+  "Raspberry-Pi-Pico-2": {
+    "ports": [
+      "USB",
+      "DIN"
+    ],
+    "digital": 10,
+    "analog": 3,
+    "encoders": 5,
+    "outputs": 6,
+    "pwm": true,
+    "pixels": 128,
+    "touch": true,
+    "shared": false,
+    "dinCircuit": true,
+    "i2c": true
+  },
+  "Official-OpenDeck-L-boards": {
+    "ports": [
+      "USB",
+      "DIN"
+    ],
+    "digital": 128,
+    "analog": 64,
+    "encoders": 64,
+    "outputs": 64,
+    "pwm": false,
+    "pixels": 0,
+    "touch": true,
+    "shared": false,
+    "dinCircuit": false,
+    "i2c": true
+  },
+  "Official-OpenDeck-M-boards": {
+    "ports": [
+      "USB",
+      "DIN"
+    ],
+    "digital": 64,
+    "analog": 32,
+    "encoders": 32,
+    "outputs": 48,
+    "pwm": false,
+    "pixels": 0,
+    "touch": true,
+    "shared": false,
+    "dinCircuit": false,
+    "i2c": true
+  },
+  "wESP32": {
+    "ports": [
+      "OSC"
+    ],
+    "digital": 4,
+    "analog": 0,
+    "encoders": 2,
+    "outputs": 1,
+    "pwm": true,
+    "pixels": 128,
+    "touch": false,
+    "shared": false,
+    "dinCircuit": false,
+    "i2c": true
+  },
+  "Nucleo-F767ZI": {
+    "ports": [
+      "DIN",
+      "OSC"
+    ],
+    "digital": 52,
+    "analog": 17,
+    "encoders": 26,
+    "outputs": 14,
+    "pwm": true,
+    "pixels": 128,
+    "touch": true,
+    "shared": true,
+    "dinCircuit": true,
+    "i2c": true
+  },
+  "Nucleo-H563ZI": {
+    "ports": [
+      "USB",
+      "DIN",
+      "OSC"
+    ],
+    "digital": 47,
+    "analog": 13,
+    "encoders": 23,
+    "outputs": 14,
+    "pwm": true,
+    "pixels": 128,
+    "touch": true,
+    "shared": true,
+    "dinCircuit": true,
+    "i2c": true
+  },
+  "Nucleo-H753ZI": {
+    "ports": [
+      "USB",
+      "DIN",
+      "OSC"
+    ],
+    "digital": 48,
+    "analog": 19,
+    "encoders": 24,
+    "outputs": 15,
+    "pwm": true,
+    "pixels": 128,
+    "touch": true,
+    "shared": true,
+    "dinCircuit": true,
+    "i2c": true
+  },
+  "STM32F4-Discovery": {
+    "ports": [
+      "USB",
+      "DIN"
+    ],
+    "digital": 21,
+    "analog": 7,
+    "encoders": 10,
+    "outputs": 16,
+    "pwm": true,
+    "pixels": 0,
+    "touch": true,
+    "shared": true,
+    "dinCircuit": true,
+    "i2c": true
+  },
+  "Waveshare-Core405R": {
+    "ports": [
+      "USB",
+      "DIN"
+    ],
+    "digital": 12,
+    "analog": 16,
+    "encoders": 6,
+    "outputs": 12,
+    "pwm": true,
+    "pixels": 0,
+    "touch": true,
+    "shared": true,
+    "dinCircuit": true,
+    "i2c": true
+  },
+  "Waveshare-ESP32-S3-ETH": {
+    "ports": [
+      "USB",
+      "OSC"
+    ],
+    "digital": 4,
+    "analog": 0,
+    "encoders": 2,
+    "outputs": 4,
+    "pwm": true,
+    "pixels": 128,
+    "touch": false,
+    "shared": false,
+    "dinCircuit": false,
+    "i2c": true
+  },
+  "W5500-EVB-Pico": {
+    "ports": [
+      "USB",
+      "OSC"
+    ],
+    "digital": 10,
+    "analog": 3,
+    "encoders": 5,
+    "outputs": 2,
+    "pwm": true,
+    "pixels": 128,
+    "touch": false,
+    "shared": false,
+    "dinCircuit": false,
+    "i2c": true
+  },
+  "W5500-EVB-Pico2": {
+    "ports": [
+      "USB",
+      "DIN",
+      "OSC"
+    ],
+    "digital": 10,
+    "analog": 3,
+    "encoders": 5,
+    "outputs": 2,
+    "pwm": true,
+    "pixels": 128,
+    "touch": false,
+    "shared": false,
+    "dinCircuit": true,
+    "i2c": true
+  },
+  "W6100-EVB-Pico": {
+    "ports": [
+      "USB",
+      "DIN",
+      "OSC"
+    ],
+    "digital": 10,
+    "analog": 3,
+    "encoders": 5,
+    "outputs": 2,
+    "pwm": true,
+    "pixels": 128,
+    "touch": false,
+    "shared": false,
+    "dinCircuit": true,
+    "i2c": true
+  },
+  "W6100-EVB-Pico2": {
+    "ports": [
+      "USB",
+      "DIN",
+      "OSC"
+    ],
+    "digital": 10,
+    "analog": 3,
+    "encoders": 5,
+    "outputs": 2,
+    "pwm": true,
+    "pixels": 128,
+    "touch": false,
+    "shared": false,
+    "dinCircuit": true,
+    "i2c": true
+  }
+}

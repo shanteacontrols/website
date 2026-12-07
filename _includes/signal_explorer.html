@@ -1,0 +1,107 @@
+<div id="od-work" data-art-path="{{ '/images/bergamot/' | relative_url }}">
+  {% include signal_icons.html %}
+  <template data-icon="near-field">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+      <circle cx="4" cy="12" r="2" fill="currentColor" stroke="none"/>
+      <path d="M9 8a7 7 0 0 1 0 8m4-11a12 12 0 0 1 0 14m4-17a17 17 0 0 1 0 20"/>
+    </svg>
+  </template>
+  <template data-icon="depth">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M2 5v14M22 5v14M5 12h14M9 8l-4 4 4 4m6-8 4 4-4 4"/>
+    </svg>
+  </template>
+  <template data-icon="tilt">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10"/>
+    </svg>
+  </template>
+  <template data-icon="pwm">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M1 17h2V7h3v10h7V7h7v10h3"/>
+    </svg>
+  </template>
+  <template data-icon="relay">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false">
+      <rect x="2" y="6" width="20" height="12" rx="6"/>
+      <circle cx="8" cy="12" r="3" fill="currentColor" stroke="none"/>
+    </svg>
+  </template>
+  <section id="od-home" aria-label="Signal explorer">
+      <section class="console" id="od-chooser">
+        <header class="overview-header">
+          <p class="overview-hint">Try an input or output as the boards cycle.</p>
+          <button type="button" class="nav-action" id="od-header-finder">Board finder <span aria-hidden="true">→</span></button>
+        </header>
+        <div class="map" id="od-map">
+          <svg class="wires" aria-hidden="true"></svg>
+          <div class="bank" id="od-inputs"><span class="kicker">Inputs</span></div>
+          <button type="button" class="board-node" id="od-board-finder"></button>
+          <template id="od-board-card">
+            <span class="board-choice" aria-hidden="true">
+              <strong class="board-caption"></strong>
+              <span class="board-frame"><img alt="" decoding="async"></span>
+            </span>
+          </template>
+          <div class="bank" id="od-outputs"><span class="kicker">Outputs</span></div>
+          <section class="transport-bank" aria-labelledby="od-transports-heading">
+            <h3 class="kicker" id="od-transports-heading">Transports</h3>
+            <ul class="transport-list">
+              <li data-transport="USB"><strong>USB</strong><small>MIDI</small></li>
+              <li data-transport="DIN"><strong>DIN</strong><small>MIDI</small></li>
+              <li data-transport="BLE"><strong>BLE</strong><small>MIDI</small></li>
+              <li data-transport="OSC"><strong>Ethernet</strong><small>OSC</small></li>
+            </ul>
+          </section>
+        </div>
+      </section>
+  </section>
+  <section id="od-demo" class="demo workarea" hidden aria-labelledby="od-demo-title">
+    <div class="demo-content">
+      <button class="back" type="button" id="od-demo-back">← Board overview</button>
+      <div class="demo-grid">
+        <div class="surface">
+          <header><h2 id="od-demo-title" tabindex="-1"></h2><p id="od-instruction"></p></header>
+          <p id="od-model"></p>
+          <div id="od-face" class="device-grid"></div>
+        </div>
+        <aside class="inspector"><header><h3 id="od-edit-title">Settings</h3></header><div id="od-controls"></div></aside>
+      </div>
+    </div>
+    <footer class="monitor">
+      <span class="kicker" id="od-monitor-label">Simulated signal</span>
+      <div class="messages" role="region" aria-labelledby="od-monitor-label" tabindex="0">
+        <output id="od-packet" role="status">Ready</output><small id="od-previous"></small>
+      </div>
+    </footer>
+  </section>
+  <section id="od-wizard" class="wizard workarea" aria-label="Board finder" hidden>
+    <button class="back" type="button" id="od-finder-back">← Board overview</button>
+    <div class="finder-steps" aria-label="Board finder progress"></div>
+    <div class="wizbody"><div class="stack"><h2 id="od-question"></h2><p id="od-hint"></p><form id="od-form" class="choices"></form><div class="results" id="od-results"></div>
+      <div class="wizard-foot"><button class="action" id="od-next">Continue →</button></div></div>
+      <aside class="receipt" aria-label="Build summary"><span class="kicker">Your build</span><strong id="od-total" role="status"></strong><p id="od-requirements"></p><small id="od-summary-io"></small></aside>
+    </div>
+  </section>
+</div>
+<script type="application/json" id="od-field-schema">{{ site.data.signal_fields | jsonify }}</script>
+<script type="application/json" id="od-sensor-models">{{ site.data.signal_sensors | jsonify }}</script>
+<script type="application/json" id="od-oled-firmware">{{ site.data.oled_firmware | jsonify }}</script>
+<script type="application/json" id="od-catalog">[
+  {%- assign comma = '' -%}
+  {%- assign hardware = site.data.boards | sort: 'name' -%}
+  {%- for model in hardware -%}
+    {%- assign slug = model.url | split: '/' | last -%}
+    {%- assign capacity = site.data.signal_capacity[slug] -%}
+    {%- if capacity -%}
+      {%- assign photo = model.image -%}
+      {%- if model.photo -%}{%- assign photo = model.photo | relative_url -%}{%- endif -%}
+      {{ comma }}{"slug":{{ slug | jsonify }},"name":{{ model.name | jsonify }},"photo":{{ photo | jsonify }},"capacity":{{ capacity | jsonify }}}
+      {%- assign comma = ',' -%}
+    {%- endif -%}
+  {%- endfor -%}
+]</script>
+<script defer src="{{ '/js/generated/form-select.js' | relative_url }}"></script>
+<script defer src="{{ '/js/oled-display.js' | relative_url }}"></script>
+<script defer src="{{ '/js/sensor-sketches.js' | relative_url }}"></script>
+<script defer src="{{ '/js/signal-explorer.js' | relative_url }}"></script>

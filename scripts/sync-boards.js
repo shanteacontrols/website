@@ -1,12 +1,8 @@
 #!/usr/bin/env node
 'use strict';
 
-const fs = require('fs');
-const path = require('path');
-
 const WIKI = 'https://github.com/shanteacontrols/OpenDeck/wiki/';
 const RAW = 'https://raw.githubusercontent.com/wiki/shanteacontrols/OpenDeck/';
-const OUTPUT = path.resolve(__dirname, '../_data/boards.json');
 
 function parseIndex(markdown) {
   const boards = new Map();
@@ -38,7 +34,7 @@ function parseBoard(board, markdown) {
     return match ? match[1].trim() : 'See board guide';
   }
   return {
-    name: board.name,
+    name: board.name.replace(/ boards$/, ' board'),
     image,
     url: WIKI + encodeURIComponent(board.slug),
     midi: field('MIDI'),
@@ -46,56 +42,59 @@ function parseBoard(board, markdown) {
   };
 }
 
-async function fetchText(url) {
-  let lastError;
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
-      if (!response.ok) throw new Error(`HTTP ${response.status}: ${url}`);
-      return await response.text();
-    } catch (error) { lastError = error; }
+function section(markdown, title) {
+  const match = markdown.match(new RegExp('^### ' + title + '[ \\t]*\\r?\\n([\\s\\S]*?)(?=^#{1,3} |(?![\\s\\S]))', 'mi'));
+  return match ? match[1] : '';
+}
+
+function rows(markdown) {
+  return markdown.split(/\r?\n/).filter(line => /^\|.*\|\s*$/.test(line))
+    .map(line => line.trim().slice(1, -1).split('|').map(cell => cell.trim()));
+}
+
+function parseCapacity(board, markdown) {
+  function count(label) {
+    const found = markdown.match(new RegExp('^\\s*[-*] (?:' + label + '):\\s*(\\d+)\\b([^\\n]*)', 'mi'));
+    if (!found) throw new Error(board.name + ': missing capacity for ' + label);
+    return { number: Number(found[1]), detail: found[2] };
   }
-  throw lastError;
-}
-
-async function syncBoards() {
-  const index = parseIndex(await fetchText(RAW + 'Supported-boards.md'));
-  const boards = new Array(index.length);
-  let next = 0;
-  // Limit simultaneous requests; preserve index order regardless of response order.
-  await Promise.all(Array.from({ length: Math.min(5, index.length) }, async () => {
-    while (next < index.length) {
-      const i = next++;
-      boards[i] = parseBoard(index[i], await fetchText(RAW + encodeURIComponent(index[i].slug) + '.md'));
-    }
-  }));
-  boards.sort((a, b) => {
-    const official = name => /^Official OpenDeck/.test(name) ? 0 : 1;
-    return official(a.name) - official(b.name) || a.name.localeCompare(b.name, 'en');
-  });
-  const content = JSON.stringify(boards, null, 2) + '\n';
-  fs.mkdirSync(path.dirname(OUTPUT), { recursive: true });
-  if (!fs.existsSync(OUTPUT) || fs.readFileSync(OUTPUT, 'utf8') !== content) {
-    const temporary = OUTPUT + '.tmp';
-    fs.writeFileSync(temporary, content);
-    fs.renameSync(temporary, OUTPUT);
+  if ([board.midi, board.osc].includes('See board guide')) throw new Error(board.name + ': missing transport overview');
+  const ports = board.midi.split(/,\s*/).filter(p => p !== 'No');
+  if (board.osc === 'Ethernet') ports.push('OSC');
+  if ((!ports.length || ports.some(p => !['USB','DIN','BLE','OSC'].includes(p))) || !['No','Ethernet'].includes(board.osc)) {
+    throw new Error(board.name + ': unrecognized transports ' + [board.midi, board.osc].join(' / '));
   }
-  console.log(`Synced ${boards.length} boards from the OpenDeck GitHub wiki.`);
+  const outputs = count('Basic outputs|Outputs');
+  const strip = markdown.match(/^\s*[-*] LED strip:\s*(.+)$/mi);
+  const pixels = strip && strip[1].match(/(\d+)\s+pixels?\b/i);
+  if (strip && !pixels && !/^(?:no|none|not supported)\b/i.test(strip[1])) throw new Error(board.name + ': unknown strip capacity');
+  const din = section(markdown, 'DIN MIDI');
+  const dinPins = rows(din).slice(2).flat();
+  const touchPins = rows(section(markdown, 'Touchscreen')).filter(([label]) => /^(rx|tx)$/i.test(label));
+  return {
+    ports, digital: count('Digital inputs').number, analog: count('Analog inputs').number,
+    encoders: rows(section(markdown, 'Rotary encoders')).filter(([id]) => /^\d+$/.test(id)).length,
+    outputs: outputs.number, pwm: /PWM/i.test(outputs.detail), pixels: pixels ? Number(pixels[1]) : 0,
+    touch: touchPins.length > 0,
+    shared: touchPins.some(([,pin]) => dinPins.includes(pin)),
+    dinCircuit: /corresponding circuitry|external (?:MIDI )?circuitry/i.test(din),
+    i2c: /\bSDA\b/i.test(section(markdown, 'I2C'))
+  };
 }
 
-if (require.main === module) {
-  syncBoards().catch(error => {
-    const snapshot = (() => {
-      try { const data = JSON.parse(fs.readFileSync(OUTPUT, 'utf8')); return Array.isArray(data) && data.length > 0; }
-      catch { return false; }
-    })();
-    if (snapshot && !process.argv.includes('--strict')) {
-      console.warn(`Board sync warning: ${error.message}\nUsing the last successful board snapshot.`);
-    } else {
-      console.error(`Board sync failed: ${error.message}`);
-      process.exitCode = 1;
-    }
-  });
+function parseSensors(markdown) {
+  const sensorSection = markdown.split(/^## Sensors\s*$/m)[1]?.split(/^## /m)[0] || '';
+  const models = {};
+  for (const entry of sensorSection.split(/^### /m).slice(1)) {
+    const [name, ...lines] = entry.split(/\r?\n/);
+    const paragraph = lines.join('\n').trim().split(/\n\s*\n/)[0];
+    if (!paragraph) throw new Error('Missing description for sensor ' + name);
+    models[name.trim()] = paragraph.replace(/\s+/g, ' ');
+  }
+  if (!Object.keys(models).length) throw new Error('Supported-components.md contains no sensor models');
+  return models;
 }
 
-module.exports = { parseIndex, parseBoard };
+module.exports = { parseIndex, parseBoard, parseCapacity, parseSensors, RAW };
+
+if (require.main === module) require('./import-sources').main(true);

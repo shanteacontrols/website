@@ -1,0 +1,606 @@
+{
+  "basic-input": {
+    "type": {
+      "label": "Type",
+      "options": [
+        "Momentary",
+        "Latching"
+      ]
+    },
+    "messageType": {
+      "label": "MIDI message type",
+      "options": [
+        "Note",
+        "Program Change",
+        "Program Change Inc",
+        "Program Change Dec",
+        "Program Change Offset Increment",
+        "Program Change Offset Decrement",
+        "CC",
+        "CC/0 Off",
+        "MMC Stop",
+        "MMC Play",
+        "MMC Play/Stop",
+        "MMC Record",
+        "MMC Pause",
+        "Real Time Clock",
+        "Real Time Start",
+        "Real Time Continue",
+        "Real Time Stop",
+        "Real Time Active Sensing",
+        "Real Time System Reset",
+        "None",
+        "Preset Change",
+        "Multi Value IncReset Note",
+        "Multi Value IncDec Note",
+        "Multi Value IncReset CC",
+        "Multi Value IncDec CC",
+        "Note Off Only",
+        "CC/0 only",
+        "BPM Inc",
+        "BPM Dec"
+      ]
+    },
+    "midiChannel": {
+      "label": "MIDI channel",
+      "min": 1,
+      "max": 17
+    },
+    "midiId": {
+      "label": "MIDI ID",
+      "min": 0,
+      "max": 127
+    },
+    "preset": {
+      "label": "Preset",
+      "min": 0,
+      "max": 9
+    },
+    "value": {
+      "label": "MIDI value",
+      "min": 1,
+      "max": 127
+    }
+  },
+  "basic-output": {
+    "outputState": {
+      "label": "Output state",
+      "toggle": true
+    },
+    "pulseWithMidiClock": {
+      "label": "Pulse with MIDI clock",
+      "toggle": true
+    },
+    "startupAnimation": {
+      "label": "Start-up animation",
+      "toggle": true
+    },
+    "useMidiProgramChangeOffset": {
+      "label": "Use MIDI Program Change Offset",
+      "toggle": true
+    }
+  },
+  "encoder": {
+    "enabled": {
+      "label": "Enable",
+      "toggle": true
+    },
+    "invertState": {
+      "label": "Invert",
+      "toggle": true
+    },
+    "encodingMode": {
+      "label": "MIDI message type",
+      "options": [
+        "Control change - 7Fh01h",
+        "Control change - 3Fh41h",
+        "Control change - 41h01h",
+        "Single note / variable value",
+        "Single note / repeated value both directions",
+        "Single note / repeated value one direction, 0 value other",
+        "Two note / repeated value both directions",
+        "Control change - Continuous 7-bit",
+        "Control change - Continuous 14-bit",
+        "Program change",
+        "Pitch bend",
+        "NRPN/7-bit",
+        "NRPN/14-bit",
+        "Change preset",
+        "BPM"
+      ]
+    },
+    "midiChannel": {
+      "label": "MIDI channel",
+      "min": 1,
+      "max": 17
+    },
+    "midiIdLSB": {
+      "label": "MIDI ID (LSB)",
+      "min": 0,
+      "max": 127
+    },
+    "midiId2": {
+      "label": "2nd MIDI ID",
+      "min": 0,
+      "max": 16383
+    },
+    "midiIdMSB": {
+      "label": "MIDI ID (MSB)",
+      "min": 0,
+      "max": 127
+    },
+    "acceleration": {
+      "label": "Acceleration",
+      "options": [
+        "Disabled",
+        "Slow",
+        "Medium",
+        "Fast"
+      ]
+    },
+    "remoteSync": {
+      "label": "Remote sync",
+      "toggle": true
+    },
+    "repeatedValue": {
+      "label": "MIDI repeated value",
+      "min": 0,
+      "max": 16383
+    },
+    "lowerLimit": {
+      "label": "MIDI lower limit",
+      "min": 0,
+      "max": 16383
+    },
+    "upperLimit": {
+      "label": "MIDI upper limit",
+      "min": 0,
+      "max": 16383
+    }
+  },
+  "analog": {
+    "enabled": {
+      "label": "Enable",
+      "toggle": true
+    },
+    "invert": {
+      "label": "Invert direction",
+      "toggle": true
+    },
+    "lowerAdcOffset": {
+      "label": "Lower ADC offset",
+      "min": 0,
+      "max": 100
+    },
+    "upperAdcOffset": {
+      "label": "Upper ADC offset",
+      "min": 0,
+      "max": 100
+    },
+    "type": {
+      "label": "MIDI message type",
+      "options": [
+        "Control change 7-bit",
+        "Note",
+        "FSR",
+        "Switch",
+        "NRPN 7-bit",
+        "NRPN 14-bit",
+        "Pitch bend",
+        "Control change 14-bit"
+      ]
+    },
+    "midiIdLSB": {
+      "label": "MIDI ID (LSB)",
+      "min": 0,
+      "max": 127
+    },
+    "midiIdMSB": {
+      "label": "MIDI ID (MSB)",
+      "min": 0,
+      "max": 127
+    },
+    "lowerLimitLSB": {
+      "label": "MIDI lower limit (LSB)",
+      "min": 0,
+      "max": 127
+    },
+    "lowerLimitMSB": {
+      "label": "MIDI lower limit (MSB)",
+      "min": 0,
+      "max": 127
+    },
+    "upperLimitLSB": {
+      "label": "MIDI upper limit (LSB)",
+      "min": 0,
+      "max": 127
+    },
+    "upperLimitMSB": {
+      "label": "MIDI upper limit (MSB)",
+      "min": 0,
+      "max": 127
+    },
+    "midiChannel": {
+      "label": "MIDI channel",
+      "min": 1,
+      "max": 17
+    }
+  },
+  "touchscreen": {
+    "enableTouchscreen": {
+      "label": "Enable",
+      "toggle": true
+    },
+    "touchscreenManufacturer": {
+      "label": "Touchscreen manufacturer",
+      "options": [
+        "Nextion",
+        "Viewtech/Stone HMI"
+      ]
+    },
+    "touchscreenBrightness": {
+      "label": "Touchscreen brightness",
+      "options": [
+        "10%",
+        "25%",
+        "50%",
+        "75%",
+        "80%",
+        "90%",
+        "100%"
+      ]
+    },
+    "initialScreen": {
+      "label": "Initial screen",
+      "min": 0,
+      "max": 15
+    },
+    "xPosition": {
+      "label": "X position of this icon",
+      "min": 0,
+      "max": 16383
+    },
+    "yPosition": {
+      "label": "Y position of this icon",
+      "min": 0,
+      "max": 16383
+    },
+    "width": {
+      "label": "Width of this icon",
+      "min": 0,
+      "max": 1023
+    },
+    "height": {
+      "label": "Height of this icon",
+      "min": 0,
+      "max": 639
+    },
+    "screenOn": {
+      "label": "Screen index of this icon in on state",
+      "min": 0,
+      "max": 15
+    },
+    "screenOff": {
+      "label": "Screen index of this icon in off state",
+      "min": 0,
+      "max": 15
+    },
+    "buttonChangesScreen": {
+      "label": "Switch changes screen",
+      "toggle": true
+    },
+    "screenToSwitchTo": {
+      "label": "Screen to switch to",
+      "min": 0,
+      "max": 15
+    }
+  },
+  "strips": {
+    "testColor": {
+      "label": "Pixel color",
+      "options": [
+        "Off",
+        "Red",
+        "Green",
+        "Yellow",
+        "Blue",
+        "Magenta",
+        "Cyan",
+        "White",
+        "Custom color"
+      ]
+    },
+    "chainLength": {
+      "label": "Chain length",
+      "min": 1
+    },
+    "pixelFormat": {
+      "label": "Pixel format",
+      "options": [
+        "GRB",
+        "RGB",
+        "GRBW",
+        "RGBW",
+        "WRGB"
+      ]
+    },
+    "pulseWithMidiClock": {
+      "label": "Pulse with MIDI clock",
+      "toggle": true
+    },
+    "startupAnimation": {
+      "label": "Start-up animation",
+      "toggle": true
+    },
+    "useMidiProgramChangeOffset": {
+      "label": "Use MIDI Program Change Offset",
+      "toggle": true
+    }
+  },
+  "i2c": {
+    "enableDisplay": {
+      "label": "Enable",
+      "toggle": true
+    },
+    "deviceInfoStartup": {
+      "label": "Show device info on startup",
+      "toggle": true
+    },
+    "displayController": {
+      "label": "Display controller",
+      "options": [
+        "None",
+        "SSD1306"
+      ]
+    },
+    "displayResolution": {
+      "label": "Display resolution",
+      "options": [
+        "None",
+        "128x64",
+        "128x32"
+      ]
+    },
+    "midiEventRetentionTime": {
+      "label": "MIDI event time",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    "alternateMidiNoteDisplay": {
+      "label": "Alternate MIDI note Display",
+      "toggle": true
+    },
+    "apds9960ProximityGestureMode": {
+      "label": "Proximity/gesture mode",
+      "options": [
+        "Disabled",
+        "Proximity",
+        "Gesture"
+      ]
+    },
+    "invertApds9960GestureX": {
+      "label": "Invert left/right gestures",
+      "toggle": true
+    },
+    "invertApds9960GestureY": {
+      "label": "Invert up/down gestures",
+      "toggle": true
+    },
+    "enableApds9960AmbientLight": {
+      "label": "Ambient light",
+      "toggle": true
+    },
+    "enableApds9960Rgb": {
+      "label": "RGB",
+      "toggle": true
+    },
+    "apds9960ProximityGain": {
+      "label": "Proximity gain",
+      "options": [
+        "1x",
+        "2x",
+        "4x",
+        "8x"
+      ]
+    },
+    "apds9960AlsGain": {
+      "label": "Ambient/RGB gain",
+      "options": [
+        "1x",
+        "4x",
+        "16x",
+        "64x"
+      ]
+    },
+    "apds9960ProximityLowerValue": {
+      "label": "Lower proximity value",
+      "min": 0,
+      "max": 255
+    },
+    "apds9960ProximityUpperValue": {
+      "label": "Upper proximity value",
+      "min": 0,
+      "max": 255
+    },
+    "enableBno085Quaternion": {
+      "label": "Quaternion",
+      "toggle": true
+    },
+    "enableBno085Euler": {
+      "label": "Euler",
+      "toggle": true
+    },
+    "enableBno085Gyroscope": {
+      "label": "Gyroscope",
+      "toggle": true
+    },
+    "enableBno085LinearAcceleration": {
+      "label": "Linear acceleration",
+      "toggle": true
+    },
+    "enableBno085Gravity": {
+      "label": "Gravity",
+      "toggle": true
+    },
+    "bno085Smoothing": {
+      "label": "Smoothing",
+      "options": [
+        "Off",
+        "Light",
+        "Medium",
+        "Heavy"
+      ]
+    },
+    "cap1188Sensitivity": {
+      "label": "Sensitivity",
+      "options": [
+        "Low",
+        "Medium",
+        "High"
+      ]
+    },
+    "enableVl53l4cxDistanceMm": {
+      "label": "Distance mm",
+      "toggle": true
+    },
+    "enableVl53l4cxDistanceNorm": {
+      "label": "Distance normalized",
+      "toggle": true
+    },
+    "vl53l4cxSmoothing": {
+      "label": "Smoothing",
+      "options": [
+        "Off",
+        "Light",
+        "Medium",
+        "Heavy"
+      ]
+    },
+    "vl53l4cxTrackingArea": {
+      "label": "Tracking area",
+      "options": [
+        "Narrow",
+        "Medium",
+        "Wide",
+        "Full"
+      ]
+    },
+    "vl53l4cxDistanceMode": {
+      "label": "Distance mode",
+      "options": [
+        "Medium",
+        "Long"
+      ]
+    },
+    "vl53l4cxDistanceLowerValue": {
+      "label": "Distance normalized input min",
+      "min": 0,
+      "max": 6000
+    },
+    "vl53l4cxDistanceUpperValue": {
+      "label": "Distance normalized input max",
+      "min": 0,
+      "max": 6000
+    },
+    "vl53l5cxResolution": {
+      "label": "Resolution",
+      "options": [
+        "8x8",
+        "4x4"
+      ]
+    },
+    "vl53l5cxSmoothing": {
+      "label": "Smoothing",
+      "options": [
+        "Off",
+        "Light",
+        "Medium",
+        "Heavy"
+      ]
+    },
+    "vl53l5cxOutputMode": {
+      "label": "Output mode",
+      "options": [
+        "Disabled",
+        "Grid",
+        "Nearest",
+        "Centroid",
+        "Presence"
+      ]
+    },
+    "vl53l5cxDistanceLowerValue": {
+      "label": "Distance input min",
+      "min": 0,
+      "max": 4000
+    },
+    "vl53l5cxDistanceUpperValue": {
+      "label": "Distance input max",
+      "min": 0,
+      "max": 4000
+    },
+    "vl53l5cxInvertX": {
+      "label": "Invert X",
+      "toggle": true
+    },
+    "vl53l5cxInvertY": {
+      "label": "Invert Y",
+      "toggle": true
+    },
+    "vl53l5cxRotation": {
+      "label": "Rotation",
+      "options": [
+        "0 degrees",
+        "90 degrees",
+        "180 degrees",
+        "270 degrees"
+      ]
+    },
+    "vl53l5cxOutputRate": {
+      "label": "Output rate",
+      "options": [
+        "Low",
+        "Normal",
+        "High"
+      ]
+    }
+  },
+  "output-midi": {
+    "activationId": {
+      "label": "MIDI activation ID",
+      "min": 0,
+      "max": 127
+    },
+    "controlType": {
+      "label": "MIDI control type",
+      "options": [
+        "MIDI in / Note (Multi value)",
+        "MIDI in / CC (Multi value)",
+        "MIDI in / Note (Single value)",
+        "MIDI in / CC (Single value)",
+        "Local / Note (Multi value)",
+        "Local / CC (Multi value)",
+        "Local / Note (Single value)",
+        "Local / CC (Single value)",
+        "Program change",
+        "Preset",
+        "Static / constantly on"
+      ]
+    },
+    "activationValue": {
+      "label": "MIDI activation value",
+      "min": 0,
+      "max": 127
+    },
+    "midiChannel": {
+      "label": "MIDI channel",
+      "min": 1,
+      "max": 17
+    }
+  }
+}

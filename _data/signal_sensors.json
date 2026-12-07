@@ -1,0 +1,7 @@
+{
+  "APDS-9960": "APDS-9960 is a proximity, ambient light, RGB color, and gesture sensor.",
+  "BNO085": "BNO085 is a 9-DOF IMU with on-chip sensor fusion.",
+  "CAP1188": "CAP1188 is an 8-channel capacitive touch sensor. OpenDeck publishes each touch input as an OSC on/off state.",
+  "VL53L4CX": "VL53L4CX is a single-zone time-of-flight distance sensor.",
+  "VL53L5CX": "VL53L5CX is a multi-zone time-of-flight distance sensor. OpenDeck supports both 4x4 and 8x8 ranging modes."
+}

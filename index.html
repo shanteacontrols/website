@@ -6,64 +6,20 @@ layout: platform
 {% assign wiki = 'https://github.com/shanteacontrols/OpenDeck/wiki' %}
 <section class="hero shell">
   <div class="hero-copy">
-    <h1>Build new ways<br>to interact.<br><em>Without writing<br>firmware.</em></h1>
-    <p class="hero-description">Use movement, touch, distance, and light to control sound and visuals. OpenDeck connects sensors and physical controls to your software, configured from your browser.</p>
+    <h1>Build new ways to interact. <em>Without writing firmware.</em></h1>
+    <p class="hero-description">Use movement, touch, distance, and light to control sound and visuals. OpenDeck connects sensors and physical controls to your software, configured from your browser. Compatible with many popular development boards and custom hardware.</p>
     <div class="actions"><a class="button button-primary" href="https://config.shanteacontrols.com" target="_blank" rel="noopener noreferrer">Open the configurator ↗</a><a class="button button-outline" href="#custom-work">Discuss an engineering project →</a></div>
   </div>
-  <div class="signal-panel">
-<svg class="signal-diagram" viewBox="0 0 480 360" role="img" aria-labelledby="signal-title signal-description">
-  <title id="signal-title">From physical inputs to MIDI, OSC, and physical outputs</title>
-  <desc id="signal-description">Buttons, encoders, potentiometers, force-sensitive resistors, sensors and touchscreens connect to OpenDeck. Depending on the board, it communicates over USB MIDI, DIN MIDI, BLE MIDI or Ethernet OSC, and controls LEDs, LED strips and relays through suitable output hardware.</desc>
-  <g class="signal-wires">
-    <path d="M126 44C175 44 154 180 192 180"/>
-    <path d="M126 114C175 114 154 180 192 180"/>
-    <path d="M126 184C175 184 154 180 192 180"/>
-    <path d="M126 254C175 254 154 180 192 180"/>
-    <path d="M126 324C175 324 154 180 192 180"/>
-    <path d="M292 180C330 180 310 36 354 36"/>
-    <path d="M292 180C330 180 310 84 354 84"/>
-    <path d="M292 180C330 180 310 132 354 132"/>
-    <path d="M292 180C330 180 310 180 354 180"/>
-    <path d="M292 180C330 180 310 228 354 228"/>
-    <path d="M292 180C330 180 310 276 354 276"/>
-    <path d="M292 180C330 180 310 324 354 324"/>
-  </g>
-  <g class="signal-nodes">
-    <rect x="14" y="24" width="112" height="40" rx="5"/>
-    <rect x="14" y="94" width="112" height="40" rx="5"/>
-    <rect x="14" y="164" width="112" height="40" rx="5"/>
-    <rect x="14" y="234" width="112" height="40" rx="5"/>
-    <rect x="14" y="304" width="112" height="40" rx="5"/>
-    <rect x="354" y="16" width="112" height="40" rx="5"/>
-    <rect x="354" y="64" width="112" height="40" rx="5"/>
-    <rect x="354" y="112" width="112" height="40" rx="5"/>
-    <rect x="354" y="160" width="112" height="40" rx="5"/>
-    <rect x="354" y="208" width="112" height="40" rx="5"/>
-    <rect x="354" y="256" width="112" height="40" rx="5"/>
-    <rect x="354" y="304" width="112" height="40" rx="5"/>
-  </g>
-  <rect class="signal-core" x="192" y="140" width="100" height="80" rx="9"/>
-  <g class="signal-labels">
-    <text x="70" y="44">Buttons</text>
-    <text x="70" y="114">Encoders</text>
-    <text x="70" y="184">Pots · FSRs</text>
-    <text x="70" y="254">ToF · IMU</text>
-    <text x="70" y="324">Touchscreens</text>
-    <text x="410" y="36">USB MIDI</text>
-    <text x="410" y="84">DIN MIDI</text>
-    <text x="410" y="132">BLE MIDI</text>
-    <text x="410" y="180" class="signal-label-long">OSC · Ethernet</text>
-    <text x="410" y="228">LEDs</text>
-    <text x="410" y="276">LED strips</text>
-    <text x="410" y="324">Relays</text>
-  </g>
-  <text class="core-title" x="242" y="177" text-anchor="middle">OpenDeck</text>
-  <text class="core-subtitle" x="242" y="195" text-anchor="middle">Zephyr RTOS</text>
-</svg>
-  <details class="demo-details"><summary>See the configurator in action →</summary><video controls preload="none" poster="{{ '/images/platform/configurator.jpg' | relative_url }}" aria-label="Demonstration of the OpenDeck browser configurator"><source src="{{ '/videos/OpenDeck_UI.mp4' | relative_url }}" type="video/mp4"></video></details>
-</div>
+  {% include signal_explorer.html %}
 </section>
-<section class="platform-strip" aria-label="Platform capabilities"><div class="shell facts"><div><strong>Open source</strong><span>APACHE 2.0 LICENSE</span></div><div><strong>Your board</strong><span>OFF THE SHELF OR CUSTOM ONE</span></div><div><strong>Browser configured</strong><span>NO FIRMWARE CODING</span></div><div><strong>MIDI + OSC</strong><span>USB · DIN · BLE · ETHERNET*</span></div></div><p class="shell strip-note">*Connections and supported components depend on your board.</p></section>
+<section class="section shell" aria-label="Platform capabilities">
+  <dl class="facts">
+    <div><dt>Firmware</dt><dd>Open source under Apache 2.0</dd></div>
+    <div><dt>Hardware</dt><dd>Off-the-shelf or custom boards, each with its own I/O</dd></div>
+    <div><dt>Configuration</dt><dd>Map controls in your browser without writing firmware</dd></div>
+    <div><dt>MIDI &amp; OSC</dt><dd>USB, DIN, BLE or Ethernet, depending on the board</dd></div>
+  </dl>
+</section>
 <section class="section shell" id="platform">
   <h2>From DJ controllers to<br>interactive installations.</h2>
   <div class="channel-grid">
@@ -99,12 +55,13 @@ layout: platform
 <section class="section shell boards-section" id="boards" aria-labelledby="boards-title">
   <div id="start"><h2 id="boards-title">Pick a board. Make it your own.</h2></div>
   <ol class="steps"><li><span>01</span><div><h3>Choose your hardware</h3><p>Pick the connections and I/O you need, then follow your board’s wiring guide for buttons, encoders, pots, LEDs, or sensors.</p></div></li><li><span>02</span><div><h3>Install OpenDeck</h3><p>Flash a supported development board, or start with an official OpenDeck board. Installation and update options depend on the target.</p></div></li><li><span>03</span><div><h3>Configure in the browser</h3><p>Set mappings and device behavior, then connect to your music, visuals, or control software. No firmware coding required.</p></div></li></ol>
+  <button type="button" class="button button-primary" id="find-board">Open board finder →</button>
   <div class="board-gallery" id="board-gallery" role="region" aria-label="Supported boards" tabindex="0">
     {% for board in site.data.boards %}
-    <a class="board-card" href="{{ board.url | escape }}" target="_blank" rel="noopener noreferrer"><div class="board-photo"><img src="{{ board.image | escape }}" alt="{{ board.name | escape }}" loading="lazy" width="320" height="220"></div><div class="board-card-copy"><h3>{{ board.name }}</h3><p>MIDI: {{ board.midi }}<br>OSC: {{ board.osc }}</p><span>Board guide ↗</span></div></a>
+    {% assign photo = board.image %}{% if board.photo %}{% assign photo = board.photo | relative_url %}{% endif %}
+    <a class="board-card" href="{{ board.url | escape }}" target="_blank" rel="noopener noreferrer"><div class="board-photo"><img src="{{ photo | escape }}" alt="{{ board.name | escape }}" loading="lazy" width="320" height="220"></div><div class="board-card-copy"><h3>{{ board.name }}</h3><p>MIDI: {{ board.midi }}<br>OSC: {{ board.osc }}</p><span>Board guide ↗</span></div></a>
     {% endfor %}
   </div>
-  <a class="text-link" href="{{ wiki }}/Supported-boards" target="_blank" rel="noopener noreferrer">Compare all supported hardware ↗</a>
 </section>
 
 {% include build_gallery.html %}

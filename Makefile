@@ -3,7 +3,7 @@ INSTALL_INDICATOR := .installed
 
 .DEFAULT_GOAL := dev
 
-$(INSTALL_INDICATOR): package.json Gemfile
+$(INSTALL_INDICATOR): package.json package-lock.json Gemfile Gemfile.lock
 	@bundle install && \
 	npm install
 	@touch .installed
@@ -19,8 +19,10 @@ prod: $(INSTALL_INDICATOR)
 deploy: prod
 	@npx --yes wrangler@4.128.0 pages deploy _site/deploy --project-name shanteacontrols --branch master
 
-boards:
-	@node scripts/sync-boards.js --strict
+sources: $(INSTALL_INDICATOR)
+	@node scripts/import-sources.js --update
+
+boards: sources
 
 post:
 	@title="$(TITLE)"; \
@@ -44,4 +46,4 @@ post:
 		'' > "$$filename"; \
 	echo "Created $$filename"
 
-.PHONY: install dev prod deploy boards post
+.PHONY: install dev prod deploy sources boards post

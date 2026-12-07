@@ -2,6 +2,8 @@
 exclude:
 - "*configurator palette*.png"
 - OpenDeck
+- OpenDeckUI
+- OpenDeck.wiki
 - node_modules
 - opendeck-ui
 - gulpfile.js
